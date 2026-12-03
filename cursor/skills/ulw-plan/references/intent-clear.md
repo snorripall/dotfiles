@@ -36,10 +36,13 @@ explore; (2) ideal state / intent + defensible default settles it → resolve an
 record, EXCEPT owner-decisions, which always survive as questions.
 
 ASK WITH WHY: name what you explored, why it did not resolve, and which part of
-the plan forks on the answer. 1–3 narrow questions per turn, each with 2–4
-options and your recommended default FIRST; a skipped question resolves to that
-default. Always confirm test strategy (TDD / tests-after / none — agent-executed
-QA is always included).
+the plan forks on the answer. Prefer **`AskQuestion`** for every fixed-choice
+owner-decision (1–3 questions per call; 2–4 short option labels; recommended
+option first, labeled `(Recommended)`; optional `Something else (I will type
+it)` escape). If `AskQuestion` is unavailable or skipped → same content as
+numbered prose; a skipped question resolves to the recommended default. Always
+confirm test strategy (TDD / tests-after / none — agent-executed QA is always
+included).
 
 CLEARANCE CHECK after each turn: affected user named, ideal-state and gap rows
 recorded? objective defined? scope IN/OUT explicit? approach decided? test
@@ -50,13 +53,15 @@ stop.
 ## Approval and deliver
 
 Run the durable approval gate (`full-workflow.md`): present the brief once with
-findings (paths), the approach, and EVERY surviving owner-decision as an
-explicit question with your recommended option; then wait for the user's
+findings (paths), the approach, and EVERY surviving owner-decision via
+**`AskQuestion`** (recommended option first with `(Recommended)`; prose
+numbered fallback if the tool is missing/skipped); then wait for the user's
 explicit okay. After approval: scaffold the files, run mandatory
 `plan-consultant` gap analysis, APPEND the todos, fill the human TL;DR last.
 Then either run the dual high-accuracy review if `review_required: true`, or
-present the handoff explanation and ask ONE question — start work now (Agent +
-evidence-loop), or run the dual high-accuracy review first? Never begin
+present the handoff explanation and ask ONE handoff question via
+**`AskQuestion`** — start work now (Agent + evidence-loop), or run the dual
+high-accuracy review first? (prose numbered fallback if needed). Never begin
 execution.
 
 ## Worked example

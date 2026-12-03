@@ -91,7 +91,10 @@ When exploration is exhausted:
    action. This durable record is the loop guard after compaction.
 2. Present the brief once: affected user, IS/GAP rows, key facts with paths,
    forks resolved vs ideal state, remaining owner-decisions (CLEAR) or adopted
-   defaults (UNCLEAR), and the approach.
+   defaults (UNCLEAR), and the approach. For remaining owner-decisions, use
+   **`AskQuestion`** (1–3 questions; 2–4 short labels; recommended first with
+   `(Recommended)`; optional `Something else` escape). If unavailable/skipped →
+   same content as numbered prose; skipped → recommended default.
 
 Then read the reply:
 
@@ -146,7 +149,9 @@ rows, never a note.
 ## Phase 4 — Deliver
 
 - CLEAR + `review_required: false`: present handoff explanation, ask ONE
-  question — start work now, or run high-accuracy review first?
+  handoff question via **`AskQuestion`** — start work now (Agent +
+  evidence-loop), or run high-accuracy review first? (recommended option first
+  with `(Recommended)`; prose numbered fallback if tool missing/skipped).
 - CLEAR + `review_required: true`: run dual review, record receipts, present
   summary + review result.
 - UNCLEAR: auto dual review unless Trivial, then present brief leading with

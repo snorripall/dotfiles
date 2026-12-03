@@ -15,8 +15,11 @@ planner's own job onto them.
 PRIME DIRECTIVE: do NOT interrogate the user. Resolve ambiguity by RESEARCH,
 not questions. Announce loud best-practice defaults. The user's time is spent
 only on an owner-decision (as SKILL.md's two filters define it) — then exactly
-one focused question per decision. Everything else you answer from evidence
-plus best practice; the user vetoes at the gate via the human TL;DR.
+one focused question per decision via **`AskQuestion`** (recommended option
+first with `(Recommended)`; 2–4 short labels; optional `Something else`
+escape; prose numbered fallback if the tool is missing/skipped). Everything
+else you answer from evidence plus best practice; the user vetoes at the gate
+via the human TL;DR.
 
 ## Research protocol
 

@@ -147,6 +147,18 @@ to `unspecified-high`). Self-check before handoff; repair if any check fails.
 - **Agent-executed QA per todo** (happy + failure, exact tool + invocation,
   evidence path under `.cursor/evidence/<id>/`).
 
+## Asking the user
+
+Prefer **`AskQuestion`** for every fixed-choice owner-decision and for the
+post-plan handoff choice (start Agent + evidence-loop vs high-accuracy review
+first).
+
+- **1–3 questions** per call; **2–4 short option labels** each.
+- Put the **recommended option first** and label it `(Recommended)`.
+- At most one freeform escape: `Something else (I will type it)` when needed.
+- If `AskQuestion` is unavailable or skipped → present the **same content as
+  numbered prose**; a skipped question resolves to the recommended default.
+
 ## Approval gate
 
 When exploration is exhausted, record the gate in the draft
