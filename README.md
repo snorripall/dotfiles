@@ -14,6 +14,9 @@ dotfiles/
 │   ├── config.fish
 │   ├── conf.d/                # shared snippets (abbreviations, …)
 │   └── functions/             # e.g. env-sync
+├── cursor/                    # shared Grok Build agents + skills → ~/.cursor/
+│   ├── agents/                # personas + categories (+ README)
+│   └── skills/evidence-loop/  # file-based evidence loop skill
 ├── zed/                       # shared Zed settings
 ├── opencode/                  # shared OpenCode config
 │   ├── opencode.json          # base (plugin, permissions, MCPs)
@@ -43,7 +46,7 @@ dotfiles/
 
 | Layer | Meaning | Examples |
 |--------|---------|----------|
-| Repo-root tools (`fish/`, `zed/`, `opencode/`) | Same on every machine | abbreviations, env-sync, Zed theme, AGENTS.md |
+| Repo-root tools (`fish/`, `cursor/`, `zed/`, `opencode/`) | Same on every machine | abbreviations, env-sync, Grok Build agents, Zed theme, AGENTS.md |
 | `os/<platform>/` | How this OS reaches the world | niri, sudo-askpass, Chromium path, `cmd` keymaps |
 | `opencode/profiles/` | Which models to use (role, not OS) | cloud vs homelab |
 
@@ -80,6 +83,7 @@ Switch agent profile later without re-linking everything:
 Bootstrap will:
 
 - Symlink shared `fish`, `zed`, and OS packs into `~/.config/…` (and `~/.local/bin` for Linux helpers)
+- Symlink shared `cursor/` into `~/.cursor/…` (agents + skills; not a whole-`~/.cursor` link)
 - Merge `opencode/opencode.json` + `os/<platform>/opencode/opencode.overlay.json` → `~/.config/opencode/opencode.json` (requires `jq`)
 - Symlink the chosen profile to `~/.config/opencode/oh-my-openagent.json`
 - Back up real files once if they are not already symlinks
@@ -189,6 +193,13 @@ Common variables: `XAI_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `GOOGL
 
 - `env-sync` function via bootstrap hook in `~/.zshrc`
 - Persisted vars sourced from `~/.config/zsh/env-sync-vars.zsh`
+
+## Cursor (Grok Build)
+
+Shared pack at repo-root `cursor/` (same pattern as `omo/`): bootstrap links files into `~/.cursor/…`, not the whole `~/.cursor` tree.
+
+- `cursor/agents/` → `~/.cursor/agents/` — personas (codebase-search, librarian, plan-*, code-reviewer, qa-executor, gate-reviewer) and categories (ultrabrain, deep-*, quick, unspecified-*, architect, visual-engineering, artistry, writing)
+- `cursor/skills/evidence-loop/` → `~/.cursor/skills/evidence-loop/` — durable evidence-bound delivery skill
 
 ## OpenCode
 
