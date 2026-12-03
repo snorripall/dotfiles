@@ -45,3 +45,7 @@ Reviewer trio order: freeze → `code-reviewer` ∥ `qa-executor` → `gate-revi
 ## Evidence paths
 
 Reviewer writers use `.cursor/evidence/<id>/` (or a caller-provided root). Orchestration skill: `evidence-loop`.
+
+## Planning skill
+
+Skill `ulw-plan` (under `~/.cursor/skills/ulw-plan/`) is sticky plan-only: drafts at `.cursor/plans/drafts/<slug>.md`, plans at `.cursor/plans/<slug>.md`. Uses `plan-consultant` for gap analysis and `plan-reviewer` for dual high-accuracy review. Execution handoff is a separate **Agent** session with `evidence-loop` — not a fifth product mode next to Plan / Debug / Multitask / Ask.

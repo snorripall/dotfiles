@@ -16,7 +16,7 @@ dotfiles/
 │   └── functions/             # e.g. env-sync
 ├── cursor/                    # shared Grok Build agents + skills → ~/.cursor/
 │   ├── agents/                # personas + categories (+ README)
-│   └── skills/evidence-loop/  # file-based evidence loop skill
+│   └── skills/                 # evidence-loop, ulw-plan, …
 ├── zed/                       # shared Zed settings
 ├── opencode/                  # shared OpenCode config
 │   ├── opencode.json          # base (plugin, permissions, MCPs)
@@ -200,6 +200,7 @@ Shared pack at repo-root `cursor/` (same pattern as `omo/`): bootstrap links fil
 
 - `cursor/agents/` → `~/.cursor/agents/` — personas (codebase-search, librarian, plan-*, code-reviewer, qa-executor, gate-reviewer) and categories (ultrabrain, deep-*, quick, unspecified-*, architect, visual-engineering, artistry, writing)
 - `cursor/skills/evidence-loop/` → `~/.cursor/skills/evidence-loop/` — durable evidence-bound delivery skill
+- `cursor/skills/ulw-plan/` → `~/.cursor/skills/ulw-plan/` — sticky explore-first planning (`.cursor/plans/`)
 
 ## OpenCode
 
