@@ -216,9 +216,59 @@ log "OS pack:       $OS_NAME"
 log "Profile:       $PROFILE"
 [[ "$DRY_RUN" -eq 1 ]] && log "(dry-run mode)"
 
+# Mirror Cursor agent definitions into ~/.grok/agents so Grok Build can spawn
+# them. compat.cursor.agents only covers named instruction files, not agents/.
+link_grok_agents() {
+  local src_dir="$ROOT/cursor/agents"
+  local dest_dir="$HOME/.grok/agents"
+
+  log ""
+  log "==> shared grok agents (~/.grok/agents from cursor/agents)"
+
+  if [[ ! -d "$src_dir" ]]; then
+    log "  (missing, skip)"
+    return
+  fi
+
+  local src base dest
+  for src in "$src_dir"/*.md; do
+    [[ -f "$src" ]] || continue
+    base="$(basename "$src")"
+    [[ "$base" == "README.md" ]] && continue
+    dest="$dest_dir/$base"
+    link_file "$src" "$dest"
+  done
+}
+
+# Mirror Cursor skills into ~/.grok/skills as well (whole skill dirs).
+link_grok_skills() {
+  local src_dir="$ROOT/cursor/skills"
+  local dest_dir="$HOME/.grok/skills"
+
+  log ""
+  log "==> shared grok skills (~/.grok/skills from cursor/skills)"
+
+  if [[ ! -d "$src_dir" ]]; then
+    log "  (missing, skip)"
+    return
+  fi
+
+  local src base dest
+  for src in "$src_dir"/*/; do
+    [[ -d "$src" ]] || continue
+    base="$(basename "$src")"
+    [[ -f "${src}SKILL.md" ]] || continue
+    # Strip trailing slash so the symlink target is the skill directory.
+    dest="$dest_dir/$base"
+    link_file "${src%/}" "$dest"
+  done
+}
+
 # --- shared ---
 link_pack "$ROOT/omo" "omo" "shared omo"
 link_pack "$ROOT/cursor" "cursor" "shared cursor"
+link_grok_agents
+link_grok_skills
 link_pack "$ROOT/fish" "fish" "shared fish"
 link_pack "$ROOT/zed" "zed" "shared zed"
 if [[ -d "$ROOT/git" ]]; then
