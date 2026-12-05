@@ -38,6 +38,13 @@ window-rule {
     open-focused false
 }
 
+// Agent / DEV Proton Buddy only (AND): automation workspace, don't steal focus
+window-rule {
+    match title=r"^DEV - " app-id=r"^app\.protonbuddy\."
+    open-on-workspace "automation"
+    open-focused false
+}
+
 // Steam games: true fullscreen on gaming-stream
 window-rule {
     match app-id=r"^steam_app_"
